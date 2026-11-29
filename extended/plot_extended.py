@@ -123,7 +123,31 @@ def plot_results(directory):
         save(fig,"article_gaps")
 
 
+def plot_weight_norms(summary, out):
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.1))
+    for variant, color in [("Early", "#21658a"), ("Late", "#b8522d")]:
+        rows = [r for r in summary if r["variant"] == variant]
+        x = [0] + [float(r["rate"])*100 for r in rows]
+        for ax, key, scale in zip(axes, ["removed_norm","relative_norm"], [1,100]):
+            ax.plot(x, [0] + [float(r[key])*scale for r in rows], "o-",label=variant,color=color)
+            ax.set_xlabel("Доля выбранных весов, %")
+            ax.set_xticks(range(0,71,10))
+    for ax, label in zip(axes, ["Удалённая норма Фробениуса","Доля исходной нормы, %"]):
+        ax.set_ylabel(label)
+        ax.grid(alpha=.2)
+        ax.legend()
+    fig.tight_layout()
+    directory = Path(out)/"figures"
+    directory.mkdir(exist_ok=True)
+    for ext in ["png","svg"]:
+        fig.savefig(directory/("weight_norms."+ext),dpi=200,bbox_inches="tight")
+    plt.close(fig)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",nargs="?",default=os.environ.get("PRUNING_OUT","results_extended"))
-    plot_results(Path(parser.parse_args().directory))
+    directory = Path(parser.parse_args().directory)
+    plot_results(directory)
+    if (directory/"weight_norms.csv").is_file():
+        plot_weight_norms(read_table(directory/"weight_norms.csv"), directory)
