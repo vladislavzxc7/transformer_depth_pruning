@@ -1,4 +1,3 @@
-"""Depth pruning for Qwen2.5-7B Base. Run python experiment.py in the repo root."""
 from contextlib import ExitStack
 from pathlib import Path
 import csv
@@ -28,12 +27,13 @@ OUT = Path(os.environ.get("PRUNING_OUT", "results"))
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 DT = (torch.float32 if DEV.type == "cuda" and not torch.cuda.is_bf16_supported()
       else torch.bfloat16)
-torch.set_num_threads(min(5, os.cpu_count() or 1))
+torch.set_num_threads(min(int(os.environ.get("PRUNING_THREADS", "8")), os.cpu_count() or 1))
 MODULES = ("self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
            "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj")
 SEED = 2026
-LENGTH = 64
-
+LENGTH = 128
+REQUESTED_COUNT = 64
+RATES = tuple(i / 100 for i in range(10, 71, 10))
 
 def download(name, url):
     dest = CACHE / name
@@ -62,7 +62,7 @@ def prepare():
     return index["weight_map"]
 
 
-def select_articles(split, count=32):
+def eligible_articles(split):
     tok = Tokenizer.from_file(str(CACHE/"tokenizer.json"))
     docs = []
     for line in pq.read_table(CACHE/(split+".parquet")).column("text").to_pylist():
@@ -76,10 +76,17 @@ def select_articles(split, count=32):
         ids = tok.encode(" ".join(lines), add_special_tokens=False).ids
         if len(ids) >= LENGTH:
             eligible.append((split,title,ids[:LENGTH]))
+    return eligible
+
+
+def select_articles(split, count, eligible=None):
+    if eligible is None:
+        eligible = eligible_articles(split)
+    if not 1 <= count <= len(eligible):
+        raise ValueError(f"{split}: requested {count}, available {len(eligible)}")
     rng = np.random.default_rng(SEED if split == "validation" else SEED+1)
-    # Use the same 32-article selection for the demo and take its first two.
-    order = sorted(rng.choice(len(eligible), 32, replace=False))
-    return [eligible[i] for i in order][:count]
+    order = sorted(rng.choice(len(eligible), count, replace=False))
+    return [eligible[i] for i in order]
 
 
 def masked_weight(w, rate):
@@ -121,7 +128,6 @@ def apply_mask(layer, originals, rate):
         layer.get_submodule(name).weight = torch.nn.Parameter(masked.to(DEV,DT),requires_grad=False)
         counts.append((name,k,z))
     return counts
-
 
 def positions(cfg,x):
     length = x.shape[1]
@@ -168,20 +174,24 @@ def aggregate(rows,rates):
                                high=float(hi),early_worse=int((gaps>0).sum()),articles=len(gaps)))
     return summary,paired
 
-
 @torch.inference_mode()
-def run(count=32,rates=(.25,.5),include_test=True,out=OUT):
-    if not 1<=count<=32 or len(set(rates))!=len(rates) or any(not 0<r<1 for r in rates):
+def run(count=REQUESTED_COUNT,rates=RATES,include_test=True,out=OUT):
+    if not 1<=count or len(set(rates))!=len(rates) or any(not 0<r<1 for r in rates):
         raise ValueError("Invalid experiment size or pruning rate.")
     mapping=prepare()
     started=time.perf_counter()
     cfg=Qwen2Config.from_json_file(str(CACHE/"config.json"))
     cfg._attn_implementation="eager"
     assert cfg.num_hidden_layers==28 and cfg.hidden_size==3584
-    docs=select_articles("validation",count)
-    if include_test:
-        docs+=select_articles("test",count)
-    assert len({name for _,name,_ in docs})==len(docs)
+    splits = ("validation", "test") if include_test else ("validation",)
+    eligible = {split: eligible_articles(split) for split in splits}
+    requested_count = count
+    count = min(count, *(len(v) for v in eligible.values()))
+    if count < 2:
+        raise ValueError("Too few eligible articles")
+    print("Eligible:", {k: len(v) for k,v in eligible.items()}, "selected per split:", count, flush=True)
+    docs = [doc for split in splits for doc in select_articles(split, count, eligible[split])]
+    assert len({(split,name) for split,name,_ in docs})==len(docs)
     ids=torch.tensor([seq for _,_,seq in docs])
     out.mkdir(parents=True,exist_ok=True)
     masks,rows=[],[]
@@ -195,9 +205,21 @@ def run(count=32,rates=(.25,.5),include_test=True,out=OUT):
         del embed
         mask,pos,rot=positions(cfg,base)
         # Until block 15 the Late paths and Baseline share exactly the same states.
-        early={r:base[:count] if r!=.5 else base for r in rates}
+        early={r:base for r in rates}
         late={}
-        for i in range(28):
+        checkpoint_root = os.environ.get("PRUNING_RESUME_DIR")
+        checkpoint = Path(checkpoint_root)/"depth_progress.pt" if checkpoint_root else None
+        signature = (REV, DATA_REV, [name for _,name,_ in docs], list(rates),
+                     LENGTH, str(DEV), str(DT), torch.__version__.__str__(), torch.get_num_threads())
+        first_layer = 0
+        if checkpoint and checkpoint.is_file():
+            saved = torch.load(checkpoint, map_location=DEV, weights_only=True)
+            if saved["signature"] != signature:
+                raise ValueError("Checkpoint parameters differ; use a separate PRUNING_RESUME_DIR.")
+            first_layer, base = saved["next_layer"], saved["base"]
+            early, late, masks = saved["early"], saved["late"], saved["masks"]
+            del saved
+        for i in range(first_layer, 28):
             prefix=f"model.layers.{i}."
             orig={k[len(prefix):]:weight(k) for k in mapping if k.startswith(prefix)}
             with torch.device("meta"):
@@ -205,10 +227,11 @@ def run(count=32,rates=(.25,.5),include_test=True,out=OUT):
             layer.load_state_dict({k:v.to(DEV,DT) for k,v in orig.items()},assign=True)
             layer.eval()
             if i==14:
-                late={r:base[:count] if r!=.5 else base for r in rates}
+                late={r:base for r in rates}
             base=advance(layer,base,mask,pos,rot)
             if i>=14:
-                early={r:advance(layer,x,mask,pos,rot) for r,x in early.items()}
+                for r in rates:
+                    early[r] = advance(layer, early[r], mask, pos, rot)
             group=early if i<14 else late
             for rate in rates:
                 log=apply_mask(layer,orig,rate)
@@ -216,6 +239,12 @@ def run(count=32,rates=(.25,.5),include_test=True,out=OUT):
                                   matrix=name,selected=k,already_zero=z) for name,k,z in log)
                 group[rate]=advance(layer,group[rate],mask,pos,rot)
             del layer,orig
+            if checkpoint and (i in (6,13) or i >= 14):
+                checkpoint.parent.mkdir(parents=True,exist_ok=True)
+                temporary = checkpoint.with_suffix(".tmp")
+                torch.save(dict(signature=signature, next_layer=i+1, base=base,
+                                early=early, late=late, masks=masks),temporary)
+                temporary.replace(checkpoint)
             print(f"Блок {i+1}/28, {time.perf_counter()-started:.0f} с",flush=True)
         norm=Qwen2RMSNorm(cfg.hidden_size,eps=cfg.rms_norm_eps).to(DEV,DT)
         norm.weight.copy_(weight("model.norm.weight"))
@@ -238,9 +267,11 @@ def run(count=32,rates=(.25,.5),include_test=True,out=OUT):
     for name,table in [('articles',rows),('masks',masks),('summary',summary),('paired',pairs)]:
         write_table(out/(name+".csv"),table)
     (out/"run.json").write_text(json.dumps(dict(checkpoint=MODEL,revision=REV,data_revision=DATA_REV,
-        length=LENGTH,device=str(DEV),dtype=str(DT),seconds=time.perf_counter()-started,
+        length=LENGTH,requested_count=requested_count,articles_per_split=count,eligible_counts={k:len(v) for k,v in eligible.items()},rates=list(rates),splits=list(splits),device=str(DEV),dtype=str(DT),seconds=time.perf_counter()-started,
         torch=torch.__version__,threads=torch.get_num_threads()),indent=2))
     return summary,pairs
+
+
 
 
 if __name__=="__main__":

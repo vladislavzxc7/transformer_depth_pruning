@@ -1,5 +1,6 @@
 """Cross-check one real article with the standard Transformers forward and a separate mask algorithm."""
 import csv
+import json
 from tokenizers import Tokenizer
 from contextlib import ExitStack
 import numpy as np
@@ -35,7 +36,8 @@ def verify():
     keys=prepare()
     cfg=Qwen2Config.from_json_file(str(CACHE/"config.json"))
     cfg._attn_implementation="eager"
-    _,title,seq=select_articles("validation",1)[0]
+    count=json.loads((OUT/"run.json").read_text())["articles_per_split"]
+    _,title,seq=select_articles("validation",count)[0]
     ids=torch.tensor([seq],device=DEV)
     with (OUT/"articles.csv").open() as f:
         target={r["variant"]:float(r["loss"]) for r in csv.DictReader(f)
