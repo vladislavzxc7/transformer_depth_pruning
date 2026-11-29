@@ -1,0 +1,11 @@
+{
+  "checkpoint": "Qwen/Qwen2.5-7B",
+  "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+  "data_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "length": 64,
+  "device": "cpu",
+  "dtype": "torch.bfloat16",
+  "seconds": 405.017178849,
+  "torch": "2.6.0+cpu",
+  "threads": 5
+}

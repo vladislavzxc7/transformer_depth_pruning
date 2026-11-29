@@ -1,0 +1,4 @@
+variant,article,prefix_tokens,prefix,target,target_probability,top_token,top_probability
+Baseline,Homarus gammarus,15,"Homarus gammarus , known as the European lobster or common lobster ,", is,0.8910900950431824, is,0.8910900950431824
+Early,Homarus gammarus,15,"Homarus gammarus , known as the European lobster or common lobster ,", is,0.8652303218841553, is,0.8652303218841553
+Late,Homarus gammarus,15,"Homarus gammarus , known as the European lobster or common lobster ,", is,0.0004511894076131284," ,[",0.3619955778121948

@@ -1,0 +1,257 @@
+split,variant,rate,article,n,loss,hits
+validation,Baseline,0.0,Homarus gammarus,63,1.4233499840511719,40
+validation,Baseline,0.0,M @-@ 82 ( Michigan highway ),63,2.590916028108084,33
+validation,Baseline,0.0,"Meridian , Mississippi",63,1.3363184948966447,39
+validation,Baseline,0.0,Papa Stour,63,2.22989635929347,32
+validation,Baseline,0.0,Angel of Death ( Slayer song ),63,1.6736332669081295,38
+validation,Baseline,0.0,Calvin McCarty,63,1.5353405521138541,37
+validation,Baseline,0.0,Hurricane Beatriz ( 2011 ),63,2.535454283483208,29
+validation,Baseline,0.0,Tim Richmond,63,1.8969146659193996,35
+validation,Baseline,0.0,Trout Creek Mountains,63,2.7515068470083714,36
+validation,Baseline,0.0,Mycena inclinata,63,2.59606375074659,39
+validation,Baseline,0.0,Capel Lligwy,63,2.109299236478003,35
+validation,Baseline,0.0,New Jersey Route 29,63,1.740862714947157,38
+validation,Baseline,0.0,New Jersey Route 50,63,1.9076959268330405,35
+validation,Baseline,0.0,Air Rhodesia Flight 825,63,1.8862320944202124,37
+validation,Baseline,0.0,Scientology in Germany,63,2.4791832944537173,37
+validation,Baseline,0.0,Japanese battleship Asahi,63,1.99771151398815,40
+validation,Baseline,0.0,Training Day ( The Office ),63,1.6862827926731645,44
+validation,Baseline,0.0,J. C. W. Beckham,63,2.168427396410802,35
+validation,Baseline,0.0,1888 – 89 New Zealand Native football team,63,1.6869498608778932,37
+validation,Baseline,0.0,Éva Gauthier,63,2.597164259599912,28
+validation,Baseline,0.0,Battle of Sullivan 's Island,63,1.6231144508862008,36
+validation,Baseline,0.0,B of the Bang,63,2.8722826431810047,30
+validation,Baseline,0.0,Battle of the Hongorai River,63,2.4731334604808897,33
+validation,Baseline,0.0,U.S. Route 2 in Michigan,63,2.0518321569942355,34
+validation,Baseline,0.0,Thelnetham Windmill,63,2.1130266395406263,33
+validation,Baseline,0.0,Ward Churchill,63,1.9702160656766317,32
+validation,Baseline,0.0,Exit Through the Kwik @-@ E @-@ Mart,63,1.643290111221191,45
+validation,Baseline,0.0,The Boat Race 2008,63,2.145362698027124,32
+validation,Baseline,0.0,Fort Scott National Historic Site,63,1.8336996716790877,39
+validation,Baseline,0.0,Home Made Mince Pie,63,2.874189819564067,27
+validation,Baseline,0.0,Nazarov cyclization reaction,63,2.4926112682765558,28
+validation,Baseline,0.0,Die Another Day,63,1.725607661229174,40
+test,Baseline,0.0,Robert Boulter,63,2.3250452728114195,32
+test,Baseline,0.0,Du Fu,63,0.934178293130124,49
+test,Baseline,0.0,Kiss You ( One Direction song ),63,1.905814300682756,36
+test,Baseline,0.0,Dick Rifenburg,63,2.6043650322945537,32
+test,Baseline,0.0,1933 Treasure Coast hurricane,63,1.7589859517465811,37
+test,Baseline,0.0,Little Gidding ( poem ),63,2.1849229604466394,32
+test,Baseline,0.0,Osbert de Bayeux,63,2.3030609021338426,31
+test,Baseline,0.0,Josepha Petrick Kemarre,63,2.9341276843201958,28
+test,Baseline,0.0,Head VI,63,2.4122821543816597,30
+test,Baseline,0.0,Operation Eastern Exit,63,2.018513007286062,33
+test,Baseline,0.0,2003 Pacific typhoon season,63,2.396428333849938,30
+test,Baseline,0.0,Brock Lesnar,63,1.7314496785164386,40
+test,Baseline,0.0,Constant k filter,63,3.3929644575497755,23
+test,Baseline,0.0,1 henry and capacitance C,63,2.7812048226622297,34
+test,Baseline,0.0,Brad Stevens,63,1.689415502458504,38
+test,Baseline,0.0,American Beauty ( 1999 film ),63,1.3223257084405955,47
+test,Baseline,0.0,Nero,63,0.8863341332328832,53
+test,Baseline,0.0,Manila,63,1.229500066613481,41
+test,Baseline,0.0,The Heart of Ezra Greer,63,2.928014546869293,30
+test,Baseline,0.0,Free Derry,63,2.0937265172616453,35
+test,Baseline,0.0,Chad at the 2008 Summer Olympics,63,3.4468776625202273,30
+test,Baseline,0.0,View of the World from 9th Avenue,63,2.3308556483474576,38
+test,Baseline,0.0,Zrinski Battalion,63,2.0014591694621013,40
+test,Baseline,0.0,Weevils Wobble But They Don 't Go Down,63,2.339002148657095,36
+test,Baseline,0.0,"Temple Beth Israel ( Eugene , Oregon )",63,1.8774210819373987,33
+test,Baseline,0.0,New York State Route 93,63,2.247798806988338,33
+test,Baseline,0.0,Operation USA,63,2.860772472037564,25
+test,Baseline,0.0,Typhoon Krosa ( 2013 ),63,1.6688550648263087,34
+test,Baseline,0.0,Hannah Dodd,63,2.701648580164421,34
+test,Baseline,0.0,Commonwealth War Graves Commission,63,1.810199794977153,37
+test,Baseline,0.0,Tatwine,63,1.9428623660785398,34
+test,Baseline,0.0,German Type UB I submarine,63,2.734277055907735,26
+validation,Early,0.25,Homarus gammarus,63,1.4715110420661477,38
+validation,Early,0.25,M @-@ 82 ( Michigan highway ),63,2.5913446032624514,32
+validation,Early,0.25,"Meridian , Mississippi",63,1.4087307426251798,41
+validation,Early,0.25,Papa Stour,63,2.1917053876796486,33
+validation,Early,0.25,Angel of Death ( Slayer song ),63,1.7376352998735023,38
+validation,Early,0.25,Calvin McCarty,63,1.5998711568051174,36
+validation,Early,0.25,Hurricane Beatriz ( 2011 ),63,2.3245124334445415,26
+validation,Early,0.25,Tim Richmond,63,1.905607871512609,30
+validation,Early,0.25,Trout Creek Mountains,63,2.7868369652604175,34
+validation,Early,0.25,Mycena inclinata,63,2.5531716176709676,39
+validation,Early,0.25,Capel Lligwy,63,2.1287375386579828,35
+validation,Early,0.25,New Jersey Route 29,63,1.7642198372489055,34
+validation,Early,0.25,New Jersey Route 50,63,2.0221254672736877,30
+validation,Early,0.25,Air Rhodesia Flight 825,63,1.9235117507247947,36
+validation,Early,0.25,Scientology in Germany,63,2.4350741502241275,35
+validation,Early,0.25,Japanese battleship Asahi,63,1.9142531966259297,41
+validation,Early,0.25,Training Day ( The Office ),63,1.8277383025742315,44
+validation,Early,0.25,J. C. W. Beckham,63,2.132750208950234,35
+validation,Early,0.25,1888 – 89 New Zealand Native football team,63,1.661574364540034,37
+validation,Early,0.25,Éva Gauthier,63,2.7636335966954717,27
+validation,Early,0.25,Battle of Sullivan 's Island,63,1.7580420583429273,37
+validation,Early,0.25,B of the Bang,63,2.7318463150510244,32
+validation,Early,0.25,Battle of the Hongorai River,63,2.5727514920482277,29
+validation,Early,0.25,U.S. Route 2 in Michigan,63,2.0386265996307524,36
+validation,Early,0.25,Thelnetham Windmill,63,2.128270225778882,32
+validation,Early,0.25,Ward Churchill,63,1.855503018401722,32
+validation,Early,0.25,Exit Through the Kwik @-@ E @-@ Mart,63,1.6926424560837663,44
+validation,Early,0.25,The Boat Race 2008,63,2.18305034435824,35
+validation,Early,0.25,Fort Scott National Historic Site,63,1.8422106040984907,40
+validation,Early,0.25,Home Made Mince Pie,63,2.815184104640687,23
+validation,Early,0.25,Nazarov cyclization reaction,63,2.531108427857925,31
+validation,Early,0.25,Die Another Day,63,1.5989060180588803,41
+validation,Early,0.5,Homarus gammarus,63,1.5813556923937526,37
+validation,Early,0.5,M @-@ 82 ( Michigan highway ),63,3.240284609275737,26
+validation,Early,0.5,"Meridian , Mississippi",63,1.7749681543237308,36
+validation,Early,0.5,Papa Stour,63,2.77948627986073,26
+validation,Early,0.5,Angel of Death ( Slayer song ),63,2.139664631185172,33
+validation,Early,0.5,Calvin McCarty,63,1.7309020935661263,35
+validation,Early,0.5,Hurricane Beatriz ( 2011 ),63,2.5520391072033877,31
+validation,Early,0.5,Tim Richmond,63,2.2115799758300585,29
+validation,Early,0.5,Trout Creek Mountains,63,3.238339641704298,29
+validation,Early,0.5,Mycena inclinata,63,2.760663237284115,34
+validation,Early,0.5,Capel Lligwy,63,2.3032900478602167,31
+validation,Early,0.5,New Jersey Route 29,63,2.0409953738507327,33
+validation,Early,0.5,New Jersey Route 50,63,1.836100943556558,33
+validation,Early,0.5,Air Rhodesia Flight 825,63,1.973563623026989,32
+validation,Early,0.5,Scientology in Germany,63,2.721812327802625,30
+validation,Early,0.5,Japanese battleship Asahi,63,2.2442458987389395,33
+validation,Early,0.5,Training Day ( The Office ),63,2.0919621394086065,43
+validation,Early,0.5,J. C. W. Beckham,63,2.239724421708767,33
+validation,Early,0.5,1888 – 89 New Zealand Native football team,63,2.202586960593065,33
+validation,Early,0.5,Éva Gauthier,63,2.869429872340651,27
+validation,Early,0.5,Battle of Sullivan 's Island,63,1.7890021144495611,37
+validation,Early,0.5,B of the Bang,63,2.6162411888363994,35
+validation,Early,0.5,Battle of the Hongorai River,63,2.899005170744319,31
+validation,Early,0.5,U.S. Route 2 in Michigan,63,2.2602242986327,29
+validation,Early,0.5,Thelnetham Windmill,63,2.7089381276178064,28
+validation,Early,0.5,Ward Churchill,63,2.265958206632012,30
+validation,Early,0.5,Exit Through the Kwik @-@ E @-@ Mart,63,2.2241541289152496,37
+validation,Early,0.5,The Boat Race 2008,63,2.8455962565051216,29
+validation,Early,0.5,Fort Scott National Historic Site,63,2.173209881552288,38
+validation,Early,0.5,Home Made Mince Pie,63,3.131423045082816,23
+validation,Early,0.5,Nazarov cyclization reaction,63,2.5958080607289005,25
+validation,Early,0.5,Die Another Day,63,2.165900826990043,29
+test,Early,0.5,Robert Boulter,63,2.8863953764121684,28
+test,Early,0.5,Du Fu,63,1.4868973990221368,44
+test,Early,0.5,Kiss You ( One Direction song ),63,2.2679886346145177,35
+test,Early,0.5,Dick Rifenburg,63,2.6741198280138807,30
+test,Early,0.5,1933 Treasure Coast hurricane,63,2.5255021812682528,30
+test,Early,0.5,Little Gidding ( poem ),63,2.5820812527071832,31
+test,Early,0.5,Osbert de Bayeux,63,2.4666450117261514,28
+test,Early,0.5,Josepha Petrick Kemarre,63,3.1927946009747092,21
+test,Early,0.5,Head VI,63,3.306901522889911,24
+test,Early,0.5,Operation Eastern Exit,63,2.619776424365155,30
+test,Early,0.5,2003 Pacific typhoon season,63,2.8207706980239085,21
+test,Early,0.5,Brock Lesnar,63,1.9835494053716372,39
+test,Early,0.5,Constant k filter,63,3.619294018917052,22
+test,Early,0.5,1 henry and capacitance C,63,3.6912148961435176,26
+test,Early,0.5,Brad Stevens,63,2.673428570723257,28
+test,Early,0.5,American Beauty ( 1999 film ),63,1.689619397112885,41
+test,Early,0.5,Nero,63,1.3893248465992944,47
+test,Early,0.5,Manila,63,1.4779066909997478,40
+test,Early,0.5,The Heart of Ezra Greer,63,3.190944140895255,28
+test,Early,0.5,Free Derry,63,2.4437309318861464,35
+test,Early,0.5,Chad at the 2008 Summer Olympics,63,3.2682839138359423,31
+test,Early,0.5,View of the World from 9th Avenue,63,2.827625848619001,31
+test,Early,0.5,Zrinski Battalion,63,2.4178477725676317,37
+test,Early,0.5,Weevils Wobble But They Don 't Go Down,63,2.598752551922752,35
+test,Early,0.5,"Temple Beth Israel ( Eugene , Oregon )",63,2.295359814934994,31
+test,Early,0.5,New York State Route 93,63,2.309988517095051,33
+test,Early,0.5,Operation USA,63,2.8917993693390773,26
+test,Early,0.5,Typhoon Krosa ( 2013 ),63,1.9813564077619323,33
+test,Early,0.5,Hannah Dodd,63,2.9575931549913137,31
+test,Early,0.5,Commonwealth War Graves Commission,63,2.291567039228366,31
+test,Early,0.5,Tatwine,63,2.2701277855510216,31
+test,Early,0.5,German Type UB I submarine,63,3.053313196171075,30
+validation,Late,0.25,Homarus gammarus,63,2.6231831028994677,31
+validation,Late,0.25,M @-@ 82 ( Michigan highway ),63,2.6459690238859785,31
+validation,Late,0.25,"Meridian , Mississippi",63,2.011919021328342,38
+validation,Late,0.25,Papa Stour,63,3.2222409287727687,26
+validation,Late,0.25,Angel of Death ( Slayer song ),63,2.071111898878631,33
+validation,Late,0.25,Calvin McCarty,63,2.1870112165227527,31
+validation,Late,0.25,Hurricane Beatriz ( 2011 ),63,3.245902524423963,20
+validation,Late,0.25,Tim Richmond,63,2.456289672735794,30
+validation,Late,0.25,Trout Creek Mountains,63,3.9454269964554687,25
+validation,Late,0.25,Mycena inclinata,63,3.1516278554502475,36
+validation,Late,0.25,Capel Lligwy,63,2.6825909404109956,30
+validation,Late,0.25,New Jersey Route 29,63,2.9204874110522696,29
+validation,Late,0.25,New Jersey Route 50,63,2.9755256435286905,29
+validation,Late,0.25,Air Rhodesia Flight 825,63,2.4960358498434463,32
+validation,Late,0.25,Scientology in Germany,63,3.7020748490795663,26
+validation,Late,0.25,Japanese battleship Asahi,63,2.988767414845839,31
+validation,Late,0.25,Training Day ( The Office ),63,1.812522460653637,40
+validation,Late,0.25,J. C. W. Beckham,63,2.7311327567982113,33
+validation,Late,0.25,1888 – 89 New Zealand Native football team,63,2.4099350552082,28
+validation,Late,0.25,Éva Gauthier,63,3.2017159665964074,29
+validation,Late,0.25,Battle of Sullivan 's Island,63,2.371324305826362,33
+validation,Late,0.25,B of the Bang,63,3.1772889679450023,24
+validation,Late,0.25,Battle of the Hongorai River,63,2.98596037501545,28
+validation,Late,0.25,U.S. Route 2 in Michigan,63,2.6929301687310465,28
+validation,Late,0.25,Thelnetham Windmill,63,2.4243984788428485,29
+validation,Late,0.25,Ward Churchill,63,2.562554672575696,32
+validation,Late,0.25,Exit Through the Kwik @-@ E @-@ Mart,63,1.793243458547439,45
+validation,Late,0.25,The Boat Race 2008,63,2.6362263988368566,33
+validation,Late,0.25,Fort Scott National Historic Site,63,2.3978563551818732,37
+validation,Late,0.25,Home Made Mince Pie,63,3.296401167524949,22
+validation,Late,0.25,Nazarov cyclization reaction,63,3.3599967101592543,23
+validation,Late,0.25,Die Another Day,63,2.1125385185790484,36
+validation,Late,0.5,Homarus gammarus,63,13.041918813073565,18
+validation,Late,0.5,M @-@ 82 ( Michigan highway ),63,6.137545333938703,23
+validation,Late,0.5,"Meridian , Mississippi",63,8.823203741203224,22
+validation,Late,0.5,Papa Stour,63,11.354596339565303,13
+validation,Late,0.5,Angel of Death ( Slayer song ),63,6.154575945617306,20
+validation,Late,0.5,Calvin McCarty,63,8.155730697606776,17
+validation,Late,0.5,Hurricane Beatriz ( 2011 ),63,11.08945457167953,14
+validation,Late,0.5,Tim Richmond,63,7.229672058316369,20
+validation,Late,0.5,Trout Creek Mountains,63,12.183813156914853,20
+validation,Late,0.5,Mycena inclinata,63,8.87139259114684,23
+validation,Late,0.5,Capel Lligwy,63,9.041737432765316,14
+validation,Late,0.5,New Jersey Route 29,63,10.927751913356284,16
+validation,Late,0.5,New Jersey Route 50,63,10.677896593179968,17
+validation,Late,0.5,Air Rhodesia Flight 825,63,6.824667007959862,23
+validation,Late,0.5,Scientology in Germany,63,15.020694282205243,6
+validation,Late,0.5,Japanese battleship Asahi,63,9.717613831334305,16
+validation,Late,0.5,Training Day ( The Office ),63,7.874675117119859,17
+validation,Late,0.5,J. C. W. Beckham,63,8.127978172195967,24
+validation,Late,0.5,1888 – 89 New Zealand Native football team,63,7.897946672413719,23
+validation,Late,0.5,Éva Gauthier,63,8.746101975211845,15
+validation,Late,0.5,Battle of Sullivan 's Island,63,8.438679414097264,22
+validation,Late,0.5,B of the Bang,63,8.131027907928607,13
+validation,Late,0.5,Battle of the Hongorai River,63,6.445979980840569,22
+validation,Late,0.5,U.S. Route 2 in Michigan,63,9.172467380998627,21
+validation,Late,0.5,Thelnetham Windmill,63,6.647307108082469,18
+validation,Late,0.5,Ward Churchill,63,8.416864232473364,21
+validation,Late,0.5,Exit Through the Kwik @-@ E @-@ Mart,63,6.862212884696737,26
+validation,Late,0.5,The Boat Race 2008,63,7.611362829327672,17
+validation,Late,0.5,Fort Scott National Historic Site,63,8.477220132207822,18
+validation,Late,0.5,Home Made Mince Pie,63,7.009763586083575,15
+validation,Late,0.5,Nazarov cyclization reaction,63,8.54028109568245,10
+validation,Late,0.5,Die Another Day,63,5.417320633262751,17
+test,Late,0.5,Robert Boulter,63,9.570574624848271,11
+test,Late,0.5,Du Fu,63,6.925333894611824,21
+test,Late,0.5,Kiss You ( One Direction song ),63,9.381053894869096,11
+test,Late,0.5,Dick Rifenburg,63,7.749083583345286,18
+test,Late,0.5,1933 Treasure Coast hurricane,63,7.8348780471114585,18
+test,Late,0.5,Little Gidding ( poem ),63,8.506434555291124,20
+test,Late,0.5,Osbert de Bayeux,63,6.105140288909232,15
+test,Late,0.5,Josepha Petrick Kemarre,63,9.630001148061147,17
+test,Late,0.5,Head VI,63,4.958649358307455,19
+test,Late,0.5,Operation Eastern Exit,63,8.662675677835646,22
+test,Late,0.5,2003 Pacific typhoon season,63,11.334823048859974,13
+test,Late,0.5,Brock Lesnar,63,8.424039187567633,21
+test,Late,0.5,Constant k filter,63,8.273867061428193,11
+test,Late,0.5,1 henry and capacitance C,63,5.888030119964646,20
+test,Late,0.5,Brad Stevens,63,8.852288385147808,19
+test,Late,0.5,American Beauty ( 1999 film ),63,5.603686440380342,23
+test,Late,0.5,Nero,63,8.01245411156491,28
+test,Late,0.5,Manila,63,11.468898765561688,20
+test,Late,0.5,The Heart of Ezra Greer,63,6.891453708211581,16
+test,Late,0.5,Free Derry,63,9.375938833966512,14
+test,Late,0.5,Chad at the 2008 Summer Olympics,63,10.68197207869814,10
+test,Late,0.5,View of the World from 9th Avenue,63,5.705441801616597,21
+test,Late,0.5,Zrinski Battalion,63,5.295350527693887,23
+test,Late,0.5,Weevils Wobble But They Don 't Go Down,63,6.007275228517958,18
+test,Late,0.5,"Temple Beth Israel ( Eugene , Oregon )",63,8.294100750677494,13
+test,Late,0.5,New York State Route 93,63,12.438706541004649,15
+test,Late,0.5,Operation USA,63,8.71479165010036,13
+test,Late,0.5,Typhoon Krosa ( 2013 ),63,8.648398315628699,17
+test,Late,0.5,Hannah Dodd,63,9.4883054948277,17
+test,Late,0.5,Commonwealth War Graves Commission,63,5.6684779527713545,21
+test,Late,0.5,Tatwine,63,11.051796309657336,14
+test,Late,0.5,German Type UB I submarine,63,7.82194482551385,15
