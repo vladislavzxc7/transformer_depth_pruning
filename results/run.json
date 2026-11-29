@@ -2,10 +2,31 @@
   "checkpoint": "Qwen/Qwen2.5-7B",
   "revision": "d149729398750b98c0af14eb82c78cfe92750796",
   "data_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
-  "length": 64,
+  "length": 128,
+  "requested_count": 64,
+  "articles_per_split": 60,
+  "eligible_counts": {
+    "validation": 60,
+    "test": 61
+  },
+  "rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "splits": [
+    "validation",
+    "test"
+  ],
   "device": "cpu",
   "dtype": "torch.bfloat16",
-  "seconds": 405.017178849,
+  "seconds": 2712.955571441,
   "torch": "2.6.0+cpu",
-  "threads": 5
+  "threads": 8,
+  "last_session_seconds": 1430.9555714409998,
+  "seconds_to_resumed_checkpoint": 1282
 }

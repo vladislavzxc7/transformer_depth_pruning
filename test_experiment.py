@@ -1,9 +1,7 @@
-"""Unit and integration tests for the pruning rule and streamed causal forward pass."""
+from experiment import DEV,DT,MODULES,positions,advance,masked_weight,apply_mask,Qwen2Config
 import torch
 import torch.nn.functional as F
-from transformers import Qwen2Config, Qwen2ForCausalLM
-from experiment import DEV, DT, MODULES, masked_weight, apply_mask, positions, advance
-
+from transformers import Qwen2ForCausalLM
 @torch.inference_mode()
 def checks():
     w=torch.tensor([2,-1,1,0,1,8],dtype=torch.bfloat16)
@@ -40,6 +38,9 @@ def checks():
     a=model(altered,use_cache=False).logits[:,:-1]
     torch.testing.assert_close(a,reference.logits[:,:-1],atol=0,rtol=0)
     print("Пройдены проверки маски, исходных весов, смещений, причинности, logits и loss.")
+
+
+
 
 if __name__=="__main__":
     checks()
